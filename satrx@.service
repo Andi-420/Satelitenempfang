@@ -1,0 +1,18 @@
+# Runs satrx.py for one user, from ~/Satelitenempfang in that user's home:
+#   sudo systemctl enable --now satrx@USERNAME
+[Unit]
+Description=Meteor-M receiver
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=%i
+WorkingDirectory=/home/%i/Satelitenempfang
+ExecStart=/usr/bin/python3 satrx.py run
+Restart=always
+RestartSec=60
+RestartPreventExitStatus=2
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target

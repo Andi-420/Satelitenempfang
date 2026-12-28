@@ -1,0 +1,28 @@
+# Copy this file to config.toml and enter your location.
+# config.toml is ignored by git, so your location stays on the Pi.
+
+[station]
+latitude = 0.0      # degrees, north is positive
+longitude = 0.0     # degrees, east is positive
+altitude = 0        # metres
+
+[recording]
+output_dir = "~/meteor"
+min_max_elevation = 20  # skip passes that don't climb this high (degrees)
+start_elevation = 5     # record while the satellite is above this (degrees)
+gain = 20               # RTL-SDR gain in dB
+bias = false            # true only if the LNA is powered through the coax
+min_free_mb = 1000      # skip passes when the SD card has less space than this
+
+[[satellites]]
+name = "METEOR-M2 4"
+norad = 59051
+frequency_mhz = 137.9           # backup frequency: 137.1
+pipeline = "meteor_m2-x_lrpt"   # if it never syncs: meteor_m2-x_lrpt_80k
+
+# Weaker signal, because its antenna did not deploy properly.
+[[satellites]]
+name = "METEOR-M2 3"
+norad = 57166
+frequency_mhz = 137.9
+pipeline = "meteor_m2-x_lrpt"
