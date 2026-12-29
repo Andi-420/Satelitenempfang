@@ -63,6 +63,7 @@ class Config:
     bias: bool
     min_free_mb: int
     satellites: tuple
+    web_port: int
 
 
 @dataclass(frozen=True)
@@ -102,6 +103,7 @@ def load_config(path):
                 Satellite(s["name"], int(s["norad"]), round(float(s["frequency_mhz"]) * 1e6),
                           s.get("pipeline", "meteor_m2-x_lrpt"))
                 for s in raw["satellites"]),
+            web_port=int(raw.get("web", {}).get("port", 8080)),
         )
     except KeyError as e:
         raise ConfigError(f"{path}: {e} is missing")

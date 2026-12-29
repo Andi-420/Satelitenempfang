@@ -9,7 +9,7 @@ RTL-SDR. `satrx.py` predicts the passes, records each one with
 On 64-bit Raspberry Pi OS (Trixie):
 
 ```bash
-sudo apt install git satdump rtl-sdr python3-ephem
+sudo apt install git satdump rtl-sdr python3-ephem python3-pil
 ```
 
 ```bash
@@ -47,6 +47,19 @@ sudo systemctl restart satrx@$USER
 
 Only one program can use the dongle. Stop the service before using it by hand:
 `sudo systemctl stop satrx@$USER`.
+
+## Website
+
+`satweb.py` shows the newest picture, the next passes and all earlier ones in the local
+network, with north at the top. To start it, also after a reboot:
+
+```bash
+sudo cp ~/Satelitenempfang/satweb@.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now satweb@$USER
+```
+
+Then open `http://<name of the Pi>.local:8080`. The port can be changed in `config.toml`.
+There is no password, so don't forward the port to the internet. The position of the station
+isn't shown, but the pictures and pass times give away the region.
 
 ## Results
 

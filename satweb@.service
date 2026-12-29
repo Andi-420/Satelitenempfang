@@ -1,0 +1,18 @@
+# Shows the pictures on http://<name of the Pi>.local:8080
+#   sudo systemctl enable --now satweb@USERNAME
+[Unit]
+Description=Meteor-M picture website
+After=network.target
+
+[Service]
+User=%i
+WorkingDirectory=/home/%i/Satelitenempfang
+ExecStart=/usr/bin/python3 satweb.py
+Restart=always
+RestartSec=30
+RestartPreventExitStatus=2
+# Recording comes first
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
